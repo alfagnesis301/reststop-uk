@@ -88,6 +88,8 @@ class RoadPageTests(unittest.TestCase):
                 self.assertEqual(len(re.findall(r'<h1\b', html)), 1)
         m1 = (ROOT / "roads" / "m1" / "index.html").read_text(encoding="utf-8")
         self.assertIn("<title>M1 Services &amp; Rest Areas", m1)
+        self.assertIn('href="/#road-m1"', m1)
+        self.assertIn("M1 services northbound and southbound", m1)
         a27 = (ROOT / "roads" / "a27" / "index.html").read_text(encoding="utf-8")
         self.assertIn("<title>A27 Services &amp; Lay-bys", a27)
 

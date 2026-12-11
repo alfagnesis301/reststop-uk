@@ -71,6 +71,26 @@ class RoadPageTests(unittest.TestCase):
         self.assertIn('https://reststopuk.co.uk/roads/scotland/a9/', html)
         self.assertEqual(len(re.findall(r'<h1\b', html)), 1)
 
+    def test_road_seo_guidance_and_navigation(self):
+        pages = {
+            "a46": (68, "northbound and southbound"),
+            "a27": (10, "eastbound or westbound"),
+            "a303": (10, "eastbound or westbound"),
+            "m1": (18, "northbound and southbound"),
+        }
+        for road, (expected_count, direction_copy) in pages.items():
+            with self.subTest(road=road):
+                html = (ROOT / "roads" / road / "index.html").read_text(encoding="utf-8")
+                self.assertEqual(len(re.findall(r'<article class="card"', html)), expected_count)
+                self.assertIn(f'href="/#road-{road}"', html)
+                self.assertIn(f'https://reststopuk.co.uk/roads/{road}/', html)
+                self.assertIn(direction_copy, html)
+                self.assertEqual(len(re.findall(r'<h1\b', html)), 1)
+        m1 = (ROOT / "roads" / "m1" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("<title>M1 Services &amp; Rest Areas", m1)
+        a27 = (ROOT / "roads" / "a27" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("<title>A27 Services &amp; Lay-bys", a27)
+
     def test_priority_road_pages(self):
         for road, expected in EXPECTED.items():
             with self.subTest(road=road):
